@@ -30,8 +30,8 @@ jobs:
           echo "Runner OS   : ${{ runner.os }}"
           echo "Runner arch : ${{ runner.arch }}"
 
-      # Dump the ENTIRE github context as JSON — great for debugging/learning
-      - name: Dump full github context
+      # Dump the ENTIRE runner context as JSON — great for debugging/learning
+      - name: Dump full runner context
         env:
-          GITHUB_CONTEXT: ${{ toJSON(github) }}
-        run: echo "$GITHUB_CONTEXT"
+          Runner_CONTEXT: ${{ toJSON(Runner) }}
+        run: echo "$Runner_CONTEXT"
