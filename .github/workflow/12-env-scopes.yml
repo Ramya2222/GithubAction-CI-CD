@@ -1,0 +1,34 @@
+name: 12 - Env Scopes
+
+on: workflow_dispatch
+
+env:
+  NAME: Ramya
+
+jobs:
+  job1:
+    runs-on: ubuntu-latest
+    env:
+      NAME: Munna
+    steps:
+      - name: Uses workflow + job env
+        run: |
+          echo "my name is = $NAME"      # Munna
+
+  job2:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Uses workflow + job env
+        run: |
+          echo "my name is = $NAME"     # Ramya
+
+  job3:
+    runs-on: ubuntu-latest
+    env:
+      NAME: Munna
+    steps:
+      - name: Uses workflow + job env
+        env:
+          NAME: Cloud Teacher
+        run: |
+          echo "my name is = $NAME"   # cloud teacher  
